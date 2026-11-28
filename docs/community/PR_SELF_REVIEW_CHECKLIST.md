@@ -43,4 +43,3 @@ Run the checks relevant to your contribution. You do not need to run every check
 - [ ] Verify Markdown formatting, links, and file paths.
 
 - [ ] Review command output and resolve any errors related to your changes.
-
