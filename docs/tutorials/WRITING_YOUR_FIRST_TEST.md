@@ -23,8 +23,8 @@ go test ./...
 # one package
 go test ./cmd/gendocs
 
-# one test by name (regex)
-go test -run TestSitePages ./cmd/gendocs
+# one test by name (anchored so only that test runs)
+go test -run '^TestSitePages_checkAndCallback$' ./cmd/gendocs
 
 # show each test as it runs
 go test -v ./...
