@@ -49,8 +49,8 @@ Colour is enabled only when **all** of the following are true:
 1. output is going to a terminal (not a pipe or a file);
 2. the terminal reports that it supports colour;
 3. `--no-color` was not passed; and
-4. the `NO_COLOR` environment variable is unset (any value, including `0`,
-   disables colour).
+4. the `NO_COLOR` environment variable is unset or empty (any non-empty value,
+   including `0`, disables colour).
 
 This means redirected output and CI logs are plain text by default. To force
 plain text on an interactive terminal:
