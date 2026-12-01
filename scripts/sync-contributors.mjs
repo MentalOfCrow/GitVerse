@@ -29,17 +29,17 @@ async function fetchPaged(urlBase) {
   return all;
 }
 
-function isHuman(user) {
-  return user && user.login && user.type !== 'Bot' && !user.login.endsWith('[bot]');
+function isValidContributor(user) {
+  return Boolean(user && user.login);
 }
 
 async function fetchAllContributors() {
   const map = new Map();
 
-  // 1. Direct repository commit contributors
+  // 1. Direct repository commit contributors (includes bots to match GitHub sidebar count)
   const committers = await fetchPaged(`https://api.github.com/repos/${repo}/contributors`);
   for (const c of committers) {
-    if (!isHuman(c)) continue;
+    if (!isValidContributor(c)) continue;
     map.set(c.login.toLowerCase(), {
       login: c.login,
       avatar_url: c.avatar_url,
@@ -51,7 +51,7 @@ async function fetchAllContributors() {
   // 2. Merged pull request authors (ensures squash-merges & unlinked emails are always included immediately)
   const closedPRs = await fetchPaged(`https://api.github.com/repos/${repo}/pulls?state=closed`);
   for (const pr of closedPRs) {
-    if (!pr.merged_at || !isHuman(pr.user)) continue;
+    if (!pr.merged_at || !isValidContributor(pr.user)) continue;
     const key = pr.user.login.toLowerCase();
     if (!map.has(key)) {
       map.set(key, {
@@ -60,6 +60,24 @@ async function fetchAllContributors() {
         html_url: pr.user.html_url,
         contributions: 1
       });
+    }
+  }
+
+  // 3. Recent commit authors on default branch (catches direct commits like github-actions[bot] immediately)
+  const commitsRes = await fetch(`https://api.github.com/repos/${repo}/commits?per_page=100`, { headers });
+  if (commitsRes.ok) {
+    const commits = await commitsRes.json();
+    for (const item of commits) {
+      if (!isValidContributor(item.author)) continue;
+      const key = item.author.login.toLowerCase();
+      if (!map.has(key)) {
+        map.set(key, {
+          login: item.author.login,
+          avatar_url: item.author.avatar_url,
+          html_url: item.author.html_url,
+          contributions: 1
+        });
+      }
     }
   }
 
