@@ -11,13 +11,14 @@ if (token) {
   headers['Authorization'] = `Bearer ${token}`;
 }
 
-async function fetchContributors() {
+async function fetchPaged(urlBase) {
   const all = [];
   let page = 1;
   while (true) {
-    const res = await fetch(`https://api.github.com/repos/${repo}/contributors?per_page=100&page=${page}`, { headers });
+    const sep = urlBase.includes('?') ? '&' : '?';
+    const res = await fetch(`${urlBase}${sep}per_page=100&page=${page}`, { headers });
     if (!res.ok) {
-      throw new Error(`GitHub API error: ${res.status} ${await res.text()}`);
+      throw new Error(`GitHub API error (${urlBase}): ${res.status} ${await res.text()}`);
     }
     const batch = await res.json();
     if (!Array.isArray(batch) || batch.length === 0) break;
@@ -25,7 +26,47 @@ async function fetchContributors() {
     if (batch.length < 100) break;
     page++;
   }
-  return all.filter(c => c.type !== 'Bot' && !c.login.endsWith('[bot]'));
+  return all;
+}
+
+function isHuman(user) {
+  return user && user.login && user.type !== 'Bot' && !user.login.endsWith('[bot]');
+}
+
+async function fetchAllContributors() {
+  const map = new Map();
+
+  // 1. Direct repository commit contributors
+  const committers = await fetchPaged(`https://api.github.com/repos/${repo}/contributors`);
+  for (const c of committers) {
+    if (!isHuman(c)) continue;
+    map.set(c.login.toLowerCase(), {
+      login: c.login,
+      avatar_url: c.avatar_url,
+      html_url: c.html_url,
+      contributions: c.contributions || 1
+    });
+  }
+
+  // 2. Merged pull request authors (ensures squash-merges & unlinked emails are always included immediately)
+  const closedPRs = await fetchPaged(`https://api.github.com/repos/${repo}/pulls?state=closed`);
+  for (const pr of closedPRs) {
+    if (!pr.merged_at || !isHuman(pr.user)) continue;
+    const key = pr.user.login.toLowerCase();
+    if (!map.has(key)) {
+      map.set(key, {
+        login: pr.user.login,
+        avatar_url: pr.user.avatar_url,
+        html_url: pr.user.html_url,
+        contributions: 1
+      });
+    }
+  }
+
+  // Sort: highest contributions first, then alphabetical
+  return Array.from(map.values()).sort((a, b) =>
+    b.contributions - a.contributions || a.login.localeCompare(b.login)
+  );
 }
 
 function replaceBetween(content, startMarker, endMarker, replacement) {
@@ -56,7 +97,7 @@ function renderHallOfFame(contributors) {
     .join('\n');
 }
 
-const contributors = await fetchContributors();
+const contributors = await fetchAllContributors();
 console.log(`Synced ${contributors.length} human contributors:`, contributors.map(c => c.login).join(', '));
 
 const readmePath = 'README.md';
@@ -68,4 +109,3 @@ const hallPath = 'CONTRIBUTORS.md';
 const hall = fs.readFileSync(hallPath, 'utf-8');
 const updatedHall = replaceBetween(hall, '<!-- contributors:start -->', '<!-- contributors:end -->', renderHallOfFame(contributors));
 fs.writeFileSync(hallPath, updatedHall);
-

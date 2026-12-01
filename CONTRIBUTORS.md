@@ -17,6 +17,9 @@ We celebrate every developer, designer, documentarian, and tester who has helped
 <!-- contributors:start -->
 * [@TheVicky1](https://github.com/TheVicky1) (379 contributions)
 * [@sude-nur11](https://github.com/sude-nur11) (2 contributions)
+* [@8Ashwinee](https://github.com/8Ashwinee) (1 contribution)
+* [@AS0790](https://github.com/AS0790) (1 contribution)
+* [@mamoun123121314](https://github.com/mamoun123121314) (1 contribution)
 <!-- contributors:end -->
 
 ### Special Acknowledgments
