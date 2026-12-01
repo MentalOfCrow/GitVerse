@@ -350,9 +350,9 @@ GitVerse is crafted and maintained with care by **[Vicky Patel](https://github.c
 
 <div align="center">
 
-[![Contributors Count](https://img.shields.io/github/contributors/TheVicky1/GitVerse?style=for-the-badge&color=d4af37)](https://github.com/TheVicky1/GitVerse/graphs/contributors)
-
 <!-- contributors:start -->
+[![Contributors Count](https://img.shields.io/badge/CONTRIBUTORS-5-d4af37?style=for-the-badge)](https://github.com/TheVicky1/GitVerse/graphs/contributors)
+
 <table>
   <tr>
     <td align="center"><a href="https://github.com/TheVicky1"><img src="https://avatars.githubusercontent.com/u/224829651?v=4&s=100" width="72" height="72" alt="@TheVicky1" style="border-radius:50%;"/><br /><sub><b>@TheVicky1</b></sub></a></td>

@@ -78,7 +78,8 @@ function replaceBetween(content, startMarker, endMarker, replacement) {
   return content.slice(0, startIdx + startMarker.length) + '\n' + replacement + '\n' + content.slice(endIdx);
 }
 
-function renderReadmeTable(contributors) {
+function renderReadmeSection(contributors) {
+  const badge = `[![Contributors Count](https://img.shields.io/badge/CONTRIBUTORS-${contributors.length}-d4af37?style=for-the-badge)](https://github.com/TheVicky1/GitVerse/graphs/contributors)`;
   const perRow = 7;
   const rows = [];
   for (let i = 0; i < contributors.length; i += perRow) {
@@ -88,7 +89,7 @@ function renderReadmeTable(contributors) {
     );
     rows.push(`  <tr>\n${cells.join('\n')}\n  </tr>`);
   }
-  return `<table>\n${rows.join('\n')}\n</table>`;
+  return `${badge}\n\n<table>\n${rows.join('\n')}\n</table>`;
 }
 
 function renderHallOfFame(contributors) {
@@ -102,7 +103,7 @@ console.log(`Synced ${contributors.length} human contributors:`, contributors.ma
 
 const readmePath = 'README.md';
 const readme = fs.readFileSync(readmePath, 'utf-8');
-const updatedReadme = replaceBetween(readme, '<!-- contributors:start -->', '<!-- contributors:end -->', renderReadmeTable(contributors));
+const updatedReadme = replaceBetween(readme, '<!-- contributors:start -->', '<!-- contributors:end -->', renderReadmeSection(contributors));
 fs.writeFileSync(readmePath, updatedReadme);
 
 const hallPath = 'CONTRIBUTORS.md';
