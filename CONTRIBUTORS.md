@@ -14,7 +14,15 @@ A massive thank you to everyone who has contributed to making **GitVerse** the g
 
 We celebrate every developer, designer, documentarian, and tester who has helped improve GitVerse:
 
-* [@TheVicky1](https://github.com/TheVicky1) (Vicky Patel)
+<!-- contributors:start -->
+* [@TheVicky1](https://github.com/TheVicky1) (391 contributions)
+* [@mamoun123121314](https://github.com/mamoun123121314) (10 contributions)
+* [@8Ashwinee](https://github.com/8Ashwinee) (5 contributions)
+* [@sude-nur11](https://github.com/sude-nur11) (2 contributions)
+* [@AS0790](https://github.com/AS0790) (1 contribution)
+<!-- contributors:end -->
+
+### Special Acknowledgments
 * [@Schweinepriester](https://github.com/Schweinepriester) (Badge Artwork Catalog)
 * [@torvalds](https://github.com/torvalds) (Fixture Testing Pioneer)
 

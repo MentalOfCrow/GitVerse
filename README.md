@@ -352,7 +352,17 @@ GitVerse is crafted and maintained with care by **[Vicky Patel](https://github.c
 
 [![Contributors Count](https://img.shields.io/github/contributors/TheVicky1/GitVerse?style=for-the-badge&color=d4af37)](https://github.com/TheVicky1/GitVerse/graphs/contributors)
 
-[![GitVerse Contributors](https://contrib.rocks/image?repo=TheVicky1/GitVerse)](https://github.com/TheVicky1/GitVerse/graphs/contributors)
+<!-- contributors:start -->
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/TheVicky1"><img src="https://avatars.githubusercontent.com/u/224829651?v=4&s=100" width="72" height="72" alt="@TheVicky1" style="border-radius:50%;"/><br /><sub><b>@TheVicky1</b></sub></a></td>
+    <td align="center"><a href="https://github.com/mamoun123121314"><img src="https://avatars.githubusercontent.com/u/208660173?v=4&s=100" width="72" height="72" alt="@mamoun123121314" style="border-radius:50%;"/><br /><sub><b>@mamoun123121314</b></sub></a></td>
+    <td align="center"><a href="https://github.com/8Ashwinee"><img src="https://avatars.githubusercontent.com/u/202707407?v=4&s=100" width="72" height="72" alt="@8Ashwinee" style="border-radius:50%;"/><br /><sub><b>@8Ashwinee</b></sub></a></td>
+    <td align="center"><a href="https://github.com/sude-nur11"><img src="https://avatars.githubusercontent.com/u/197759081?v=4&s=100" width="72" height="72" alt="@sude-nur11" style="border-radius:50%;"/><br /><sub><b>@sude-nur11</b></sub></a></td>
+    <td align="center"><a href="https://github.com/AS0790"><img src="https://avatars.githubusercontent.com/u/240795210?v=4&s=100" width="72" height="72" alt="@AS0790" style="border-radius:50%;"/><br /><sub><b>@AS0790</b></sub></a></td>
+  </tr>
+</table>
+<!-- contributors:end -->
 
 *A huge thank you to everyone who has contributed to making GitHub achievements transparent and deterministic!*
 
