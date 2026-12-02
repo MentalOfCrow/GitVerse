@@ -15,13 +15,13 @@ A massive thank you to everyone who has contributed to making **GitVerse** the g
 We celebrate every developer, designer, documentarian, and tester who has helped improve GitVerse:
 
 <!-- contributors:start -->
-* [@TheVicky1](https://github.com/TheVicky1) (379 contributions)
+* [@TheVicky1](https://github.com/TheVicky1) (395 contributions)
+* [@mamoun123121314](https://github.com/mamoun123121314) (10 contributions)
+* [@8Ashwinee](https://github.com/8Ashwinee) (5 contributions)
+* [@github-actions[bot]](https://github.com/apps/github-actions) (2 contributions)
 * [@sude-nur11](https://github.com/sude-nur11) (2 contributions)
-* [@8Ashwinee](https://github.com/8Ashwinee) (1 contribution)
 * [@AS0790](https://github.com/AS0790) (1 contribution)
 * [@dependabot[bot]](https://github.com/apps/dependabot) (1 contribution)
-* [@github-actions[bot]](https://github.com/apps/github-actions) (1 contribution)
-* [@mamoun123121314](https://github.com/mamoun123121314) (1 contribution)
 <!-- contributors:end -->
 
 ### Special Acknowledgments
