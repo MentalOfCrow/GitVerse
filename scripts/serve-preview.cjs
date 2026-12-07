@@ -841,13 +841,24 @@ function renderConnectPage(error = null) {
 </html>`;
 }
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function renderErrorHtml(status, title, message) {
+  const safeTitle = escapeHtml(title);
+  const safeMessage = escapeHtml(message);
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · GitVerse</title>
+<title>${safeTitle} · GitVerse</title>
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="/gitverse-favicon.png">
 <script src="/theme.js"></script>
@@ -869,8 +880,8 @@ function renderErrorHtml(status, title, message) {
 <main>
   <div class="check-hero" style="padding: clamp(60px, 12vw, 120px) 0; text-align: center;">
     <div class="hero-eyebrow">${status === 404 ? 'Not Found' : 'Error'}</div>
-    <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin: 16px 0;">${title}</h1>
-    <p class="lede" style="color: var(--ink-2); max-width: 520px; margin: 0 auto 36px;">${message}</p>
+    <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin: 16px 0;">${safeTitle}</h1>
+    <p class="lede" style="color: var(--ink-2); max-width: 520px; margin: 0 auto 36px;">${safeMessage}</p>
     <div style="display: flex; justify-content: center; gap: 12px;">
       <a href="/check/" class="btn primary">Check another profile</a>
       <a href="/" class="btn">Return home</a>
@@ -910,6 +921,10 @@ http.createServer(async (request, response) => {
     if (!user) {
       response.writeHead(302, { Location: "/check/" });
       return response.end();
+    }
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(user)) {
+      response.writeHead(400, { "Content-Type": "text/html; charset=utf-8" });
+      return response.end(renderErrorHtml(400, "Invalid username", "That is not a valid GitHub username."));
     }
 
     try {

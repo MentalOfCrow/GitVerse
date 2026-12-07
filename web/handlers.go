@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"log"
 	"mime"
 	"net/http"
@@ -144,7 +145,7 @@ func (c *Config) Result(w http.ResponseWriter, r *http.Request) {
 			c.Log.Printf("result error page: %T", err)
 			w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 			w.WriteHeader(status)
-			_, _ = w.Write([]byte(msg))
+			_, _ = w.Write([]byte(html.EscapeString(msg)))
 			return
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -230,7 +231,10 @@ func (c *Config) Private(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Error-Reason", reason) // callback.js shows the matching message
 		w.WriteHeader(status)
 	}
-	http.SetCookie(w, &http.Cookie{Name: StateCookie, Value: "", Path: "/", MaxAge: -1})
+	http.SetCookie(w, &http.Cookie{
+		Name: StateCookie, Value: "", Path: "/", MaxAge: -1,
+		HttpOnly: true, Secure: !isLocalhost(c.BaseURL), SameSite: http.SameSiteLaxMode,
+	})
 	if mt, _, err := mime.ParseMediaType(r.Header.Get("Content-Type")); err != nil || mt != "application/x-www-form-urlencoded" {
 		fail(http.StatusUnsupportedMediaType, "internal")
 		return
