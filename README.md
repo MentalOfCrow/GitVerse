@@ -351,7 +351,7 @@ GitVerse is crafted and maintained with care by **[Vicky Patel](https://github.c
 <div align="center">
 
 <!-- contributors:start -->
-[![Contributors Count](https://img.shields.io/badge/CONTRIBUTORS-7-d4af37?style=for-the-badge)](https://github.com/TheVicky1/GitVerse/graphs/contributors)
+[![Contributors Count](https://img.shields.io/badge/CONTRIBUTORS-9-d4af37?style=for-the-badge)](https://github.com/TheVicky1/GitVerse/graphs/contributors)
 
 <table>
   <tr>
@@ -362,6 +362,10 @@ GitVerse is crafted and maintained with care by **[Vicky Patel](https://github.c
     <td align="center"><a href="https://github.com/8Ashwinee"><img src="https://avatars.githubusercontent.com/u/202707407?v=4&s=100" width="72" height="72" alt="@8Ashwinee" style="border-radius:50%;"/><br /><sub><b>@8Ashwinee</b></sub></a></td>
     <td align="center"><a href="https://github.com/sude-nur11"><img src="https://avatars.githubusercontent.com/u/197759081?v=4&s=100" width="72" height="72" alt="@sude-nur11" style="border-radius:50%;"/><br /><sub><b>@sude-nur11</b></sub></a></td>
     <td align="center"><a href="https://github.com/AS0790"><img src="https://avatars.githubusercontent.com/u/240795210?v=4&s=100" width="72" height="72" alt="@AS0790" style="border-radius:50%;"/><br /><sub><b>@AS0790</b></sub></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/ashishkzen1"><img src="https://avatars.githubusercontent.com/u/363467802?v=4&s=100" width="72" height="72" alt="@ashishkzen1" style="border-radius:50%;"/><br /><sub><b>@ashishkzen1</b></sub></a></td>
+    <td align="center"><a href="https://github.com/jwalith4418-Mj"><img src="https://avatars.githubusercontent.com/u/232281058?v=4&s=100" width="72" height="72" alt="@jwalith4418-Mj" style="border-radius:50%;"/><br /><sub><b>@jwalith4418-Mj</b></sub></a></td>
   </tr>
 </table>
 <!-- contributors:end -->
